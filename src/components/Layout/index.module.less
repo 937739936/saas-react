@@ -1,0 +1,39 @@
+.headerMain {
+  width: 100%;
+  .image {
+    transition: all 0.3s ease;
+    width: 122px;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    img {
+      width: 100%;
+      height: auto;
+    }
+    .hide {
+      display: none;
+    }
+  }
+}
+.deviceName {
+  font-size: 14px;
+  font-weight: 500;
+}
+.menu {
+  :global {
+    .ant-menu-item-selected {
+      font-weight: 600;
+    }
+  }
+}
+.layout {
+  background: rgba(0, 0, 0, 0) !important;
+}
+.footer {
+  a {
+    &:hover {
+      color: currentColor !important;
+    }
+  }
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "name": "简洁",
+    "value": "default",
+    "config": {
+      "logoColor": "",
+      "colorPrimary": "#1677ff",
+      "siderBg": "#fff",
+      "siderColor": "rgba(0,0,0,0.88)",
+      "headerBg": "#fff",
+      "headerColor": "rgba(0,0,0,0.88)",
+      "footerBg": "#f5f5f5",
+      "footerColor": "rgba(0,0,0,0.88)",
+      "bodyBg": "#f3f5f6",
+      "bodyBlockBg": "#fff",
+      "bodyBlockColor": "rgba(0,0,0,0.88)"
+    }
+  }
+]
