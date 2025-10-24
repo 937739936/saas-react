@@ -49,13 +49,11 @@ const DgLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
         },
         Menu: {
           itemBg: "rgba(0,0,0,0)",
-          itemSelectedBg: "rgba(0,0,0,0)",
-          itemHoverBg: "rgba(0,0,0,0)",
-          itemActiveBg: "rgba(0,0,0,0)",
           subMenuItemBg: "rgba(0,0,0,0)",
           itemColor: themeConfig.siderColor,
           popupBg: themeConfig.siderBg,
           itemHoverColor: themeConfig.colorPrimary,
+          dropdownWidth: "auto",
         },
         Breadcrumb: {
           itemColor: themeConfig.itemColor,

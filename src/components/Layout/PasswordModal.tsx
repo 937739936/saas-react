@@ -1,23 +1,12 @@
 import Http from "@/http";
-import { Modal, Form, Input, App } from "antd";
-import { forwardRef, useState, useImperativeHandle, useCallback } from "react";
+import { Modal, Form, Input, message } from "antd";
+import { forwardRef, useState, useCallback } from "react";
+import LayoutController from "./index.controller";
 
-export interface PasswordModalType {
-  showModal: () => void;
-}
-const { useApp } = App;
-const PasswordModal = forwardRef<PasswordModalType>((_, ref) => {
-  const { message } = useApp();
-  const [isModalOpen, setIsModalOpen] = useState(false);
+const PasswordModal = forwardRef((_) => {
+  const { isChangePasswordModalVisible } = LayoutController.useSnapshot();
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
-  useImperativeHandle(ref, () => {
-    return {
-      showModal: () => {
-        setIsModalOpen(true);
-      },
-    };
-  });
   const handleOk = async () => {
     // const values = await form.validateFields();
     // setLoading(true);
@@ -30,12 +19,12 @@ const PasswordModal = forwardRef<PasswordModalType>((_, ref) => {
     //   return;
     // }
     message.success("密码修改成功");
-    setIsModalOpen(false);
+    LayoutController.setIsChangePasswordModalVisible(false);
     form.resetFields();
   };
 
   const handleCancel = useCallback(() => {
-    setIsModalOpen(false);
+    LayoutController.setIsChangePasswordModalVisible(false);
     form.resetFields();
   }, [form]);
 
@@ -43,7 +32,7 @@ const PasswordModal = forwardRef<PasswordModalType>((_, ref) => {
     <>
       <Modal
         title="修改密码"
-        open={isModalOpen}
+        open={isChangePasswordModalVisible}
         onOk={handleOk}
         onCancel={handleCancel}
         okText="确认"

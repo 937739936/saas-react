@@ -4,7 +4,6 @@ import type { MenuProps } from "antd";
 import { Col, Dropdown, Menu, Row, Space } from "antd";
 import AppController from "@/store/app.store";
 import PasswordModal from "./PasswordModal";
-import type { PasswordModalType } from "./PasswordModal";
 import styles from "./index.module.less";
 import centerRoute from "@/route/config";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -16,7 +15,6 @@ const HeaderMain: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { menuItems, selectedKeys } = LayoutController.useSnapshot();
-  const passwordModalRef = useRef<PasswordModalType>(null);
   const { user } = AppController.useSnapshot();
   useEffect(() => {
     LayoutController.setMenuItems(centerRoutesList);
@@ -29,7 +27,7 @@ const HeaderMain: React.FC = () => {
         key: "password",
         label: "修改密码",
         icon: <UserOutlined />,
-        onClick: () => passwordModalRef.current?.showModal(),
+        onClick: () => LayoutController.setIsChangePasswordModalVisible(true),
       },
       {
         type: "divider",
@@ -175,7 +173,7 @@ const HeaderMain: React.FC = () => {
           </Space>
         </Col>
       </Row>
-      <PasswordModal ref={passwordModalRef} />
+      <PasswordModal />
     </>
   );
 };

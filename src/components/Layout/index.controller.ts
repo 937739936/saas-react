@@ -11,6 +11,8 @@ type LayoutStoreType = {
   menuItems: MenuItem[],
   /** 选中的菜单key */
   selectedKeys: string[],
+  /** 修改密码弹框是否显示 */
+  isChangePasswordModalVisible: boolean,
 };
 // 过滤出需要显示在菜单中的路由,children中做同样的处理
 const filterRoutes = (routes: RoutesTs.AppRoute[]): MenuItem[] => {
@@ -40,6 +42,7 @@ const filterRoutes = (routes: RoutesTs.AppRoute[]): MenuItem[] => {
 const initStore: LayoutStoreType = {
   menuItems: [],
   selectedKeys: [],
+  isChangePasswordModalVisible: false,
 };
 const store = handler<LayoutStoreType>(
   proxy<LayoutStoreType>(cloneDeep(initStore)),
@@ -62,6 +65,10 @@ const LayoutController = {
   },
   setSelectedKeys(selectedKeys: string[]) {
     store.selectedKeys = selectedKeys;
+  },
+  // 设置修改密码弹框是否显示
+  setIsChangePasswordModalVisible(isChangePasswordModalVisible: boolean) {
+    store.isChangePasswordModalVisible = isChangePasswordModalVisible;
   },
 };
 export default LayoutController;
