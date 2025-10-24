@@ -229,6 +229,7 @@ const ConfigController = {
         --colorPrimary: ${store.themeConfig.colorPrimary};
         --colorBorder: ${store.themeConfig.colorBorder};
         --bodyBg: ${store.themeConfig.bodyBg};
+        --colorTableBorder: ${store.themeConfig.colorTableBorder};
         --bodyBlockBg: ${store.themeConfig.bodyBlockBg};
         --bodyBlockHoverBg: ${store.themeConfig.bodyBlockHoverBg};
         --bodyBlockColor: ${store.themeConfig.bodyBlockColor};

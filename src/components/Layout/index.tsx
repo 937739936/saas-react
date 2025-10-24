@@ -91,6 +91,9 @@ const DgLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
         Tabs: {
           colorBgContainer: "rgba(0,0,0,0)",
         },
+        Typography: {
+          titleMarginBottom: 0,
+        },
       },
     }),
     [themeConfig]
