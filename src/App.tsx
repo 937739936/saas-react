@@ -1,11 +1,11 @@
-import { RouterProvider } from "react-router-dom";
-import { App } from "antd";
-import DictController from "@/store/dict.store";
-import AppController from "@/store/app.store";
-import ConfigController from "@/store/config.store";
-import MainRouter from "./route";
-import "./index.css";
-import { useEffect } from "react";
+import { RouterProvider } from 'react-router-dom';
+import { App } from 'antd';
+import DictController from '@/store/dict.store';
+import AppController from '@/store/app.store';
+import ConfigController from '@/store/config.store';
+import MainRouter from './route';
+import './index.css';
+import { useEffect } from 'react';
 function AppWrapper() {
   const { token } = AppController.useSnapshot();
   useEffect(() => {

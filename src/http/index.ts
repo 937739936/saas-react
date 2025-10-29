@@ -10,7 +10,7 @@ import _ from 'lodash';
 import type { CodeType } from './code';
 import { message } from 'antd';
 
-type ApiResponse<T = any> = {
+type ApiResponse<T = dgAny> = {
   code?: CodeType;
   success: boolean;
   data?: T;
@@ -21,7 +21,7 @@ type ExportApiResponse = {
   data?: { blob: Blob; name?: string; nextPage?: number };
   error?: string;
 };
-type ConfigType = AxiosRequestConfig<any> | undefined;
+type ConfigType = AxiosRequestConfig<dgAny> | undefined;
 // 定义错误状态码和消息的映射
 const ErrorMessages = {
   BadRequest: '请求错误',
@@ -232,7 +232,7 @@ const Http = {
     const urlParse = new UrlParse(url);
     async function _get(page: number) {
       urlParse.setParams('page', page.toString());
-      const res = await instance.get<any, ExportApiResponse, any>(
+      const res = await instance.get<dgAny, ExportApiResponse, dgAny>(
         urlParse.toString() as string,
         {
           ...config,

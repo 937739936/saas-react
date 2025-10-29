@@ -1,3 +1,5 @@
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type dgAny = any;
 interface Navigator {
   msSaveOrOpenBlob?: (blob: Blob, defaultName?: string) => boolean;
 }

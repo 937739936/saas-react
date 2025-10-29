@@ -1,9 +1,9 @@
-import { TabletOutlined } from "@ant-design/icons";
-import { Button, Flex, Form, Input, Space } from "antd";
-import React, { useCallback, useState } from "react";
-import Http from "@/http";
-import { message } from "antd";
-import LoginController from "@/pages/login/index.controller";
+import { TabletOutlined } from '@ant-design/icons';
+import { Button, Flex, Form, Input, Space } from 'antd';
+import React, { useCallback, useState } from 'react';
+import Http from '@/http';
+import { message } from 'antd';
+import LoginController from '@/pages/login/index.controller';
 
 interface LoginFormValues {
   account: string;
@@ -31,31 +31,31 @@ const VerifyForm: React.FC = () => {
         // const res = await Http.get(`/login/getPhoneByAccount?account=${account}`);
 
         // 模拟API调用延迟
-        await new Promise((resolve) => setTimeout(resolve, 500));
+        await new Promise(resolve => setTimeout(resolve, 500));
 
         // 模拟获取到的手机号
-        const mockPhone = "13800138000";
+        const mockPhone = '13800138000';
 
         // 填充手机号到表单
         form.setFieldsValue({ phone: mockPhone });
       } catch (error) {
-        message.error("获取手机号失败，请检查企业账号是否正确");
+        message.error('获取手机号失败，请检查企业账号是否正确');
       } finally {
         setAccountLoading(false);
       }
     },
-    [form]
+    [form],
   );
   // 处理企业账号失去焦点
   const handleAccountBlur = useCallback(async () => {
-    const { account } = await form.validateFields(["account"]);
+    const { account } = await form.validateFields(['account']);
     if (account) {
       await handleGetPhoneByAccount(account);
     }
   }, [form, handleGetPhoneByAccount]);
   // 处理获取验证码
   const handleGetCaptcha = useCallback(async () => {
-    const { phone } = await form.validateFields(["phone"]);
+    const { phone } = await form.validateFields(['phone']);
     setCaptchaLoading(true);
     try {
       // 调用获取验证码接口
@@ -65,11 +65,11 @@ const VerifyForm: React.FC = () => {
       // });
 
       // if (res.success) {
-      message.success("验证码已发送");
+      message.success('验证码已发送');
       // 开始倒计时
       setCountdown(60);
       const timer = setInterval(() => {
-        setCountdown((prev) => {
+        setCountdown(prev => {
           if (prev <= 1) {
             clearInterval(timer);
             return 0;
@@ -81,7 +81,7 @@ const VerifyForm: React.FC = () => {
       //   message.error(res.message || "获取验证码失败");
       // }
     } catch (error) {
-      message.error("获取验证码失败，请稍后重试");
+      message.error('获取验证码失败，请稍后重试');
     } finally {
       setCaptchaLoading(false);
     }
@@ -102,7 +102,7 @@ const VerifyForm: React.FC = () => {
       // }
       LoginController.setStepsCurrent(1);
     } catch (error) {
-      message.error("验证失败，请稍后重试");
+      message.error('验证失败，请稍后重试');
     } finally {
       setLoading(false);
     }
@@ -113,12 +113,10 @@ const VerifyForm: React.FC = () => {
       form={form}
       name="login"
       onFinish={onFinish}
-      style={{ width: "300px" }}
-    >
+      style={{ width: '300px' }}>
       <Form.Item
         name="account"
-        rules={[{ required: true, message: "请输入企业账号" }]}
-      >
+        rules={[{ required: true, message: '请输入企业账号' }]}>
         <Input
           onBlur={handleAccountBlur}
           placeholder="请输入企业账号"
@@ -127,15 +125,13 @@ const VerifyForm: React.FC = () => {
       </Form.Item>
       <Form.Item
         name="phone"
-        rules={[{ required: true, message: "请输入企业账号获取手机号" }]}
-      >
+        rules={[{ required: true, message: '请输入企业账号获取手机号' }]}>
         <Input disabled placeholder="请输入企业账号获取手机号" maxLength={11} />
       </Form.Item>
 
       <Form.Item
         name="captcha"
-        rules={[{ required: true, message: "请输入验证码" }]}
-      >
+        rules={[{ required: true, message: '请输入验证码' }]}>
         <Space>
           <Input placeholder="请输入验证码" style={{ flex: 1 }} maxLength={6} />
           <Button
@@ -143,9 +139,8 @@ const VerifyForm: React.FC = () => {
             loading={captchaLoading}
             disabled={countdown > 0}
             onClick={handleGetCaptcha}
-            style={{ minWidth: "120px" }}
-          >
-            {countdown > 0 ? `${countdown}秒后重新获取` : "获取验证码"}
+            style={{ minWidth: '120px' }}>
+            {countdown > 0 ? `${countdown}秒后重新获取` : '获取验证码'}
           </Button>
         </Space>
       </Form.Item>
@@ -154,18 +149,16 @@ const VerifyForm: React.FC = () => {
         <Flex justify="space-between" align="center" gap="middle">
           <Button
             type="default"
-            onClick={() => LoginController.setViewMode("login")}
-            style={{ width: "50%" }}
-          >
+            onClick={() => LoginController.setViewMode('login')}
+            style={{ width: '50%' }}>
             取消
           </Button>
           <Button
-            style={{ width: "50%" }}
+            style={{ width: '50%' }}
             type="primary"
             htmlType="submit"
             block
-            loading={loading}
-          >
+            loading={loading}>
             下一步
           </Button>
         </Flex>

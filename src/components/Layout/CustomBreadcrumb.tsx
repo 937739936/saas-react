@@ -1,37 +1,37 @@
 // src/components/CustomBreadcrumb.tsx
-import { Breadcrumb } from "antd";
-import { useLocation } from "react-router-dom";
-import { routes } from "@/route/config";
-import type { RoutesTs } from "@/types/routes";
-import { navigate } from "@/route/navigate";
-import type { ReactNode } from "react";
+import { Breadcrumb } from 'antd';
+import { useLocation } from 'react-router-dom';
+import { routes } from '@/route/config';
+import type { RoutesTs } from '@/types/routes';
+import { navigate } from '@/route/navigate';
+import type { ReactNode } from 'react';
 const findBreadcrumbItems = (
   currentPath: string,
-  routeList: RoutesTs.AppRoutes
+  routeList: RoutesTs.AppRoutes,
 ): { title: ReactNode; onClick?: () => void }[] => {
   const items: { title: ReactNode; onClick?: () => void }[] = [];
 
   // 递归查找匹配的路由
   const findRoute = (
     routes: RoutesTs.AppRoutes,
-    parents: RoutesTs.AppRoutes = []
+    parents: RoutesTs.AppRoutes = [],
   ): boolean => {
     for (const route of routes) {
       // 处理动态路由参数（如 /user/:id）
-      const path = route.path || "";
+      const path = route.path || '';
       const routePathPattern = path
-        .replace(/\/:\w+/g, "/([^/]+)") // 将 :id 转换为正则捕获组
-        .replace(/\*/g, ".*"); // 处理通配符
+        .replace(/\/:\w+/g, '/([^/]+)') // 将 :id 转换为正则捕获组
+        .replace(/\*/g, '.*'); // 处理通配符
 
       const routeRegex = new RegExp(`^${routePathPattern}$`);
 
       // 精确匹配当前路径
       if (routeRegex.test(currentPath)) {
         // 添加所有父级路由
-        parents.forEach((parent) => {
+        parents.forEach(parent => {
           if (parent.title && parent.showTitle) {
             items.push({
-              title: <span style={{ cursor: "pointer" }}>{parent.title}</span>,
+              title: <span style={{ cursor: 'pointer' }}>{parent.title}</span>,
               onClick: () => {
                 if (parent.path) {
                   navigate(parent.path);

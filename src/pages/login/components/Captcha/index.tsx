@@ -1,11 +1,11 @@
-import { TabletOutlined } from "@ant-design/icons";
-import { Button, Form, Input, Space } from "antd";
-import React, { useCallback, useState } from "react";
-import Http from "@/http";
-import AppController from "@/store/app.store";
-import { useNavigate } from "react-router-dom";
-import { message } from "antd";
-import regexp from "@/utils/regexp";
+import { TabletOutlined } from '@ant-design/icons';
+import { Button, Form, Input, Space } from 'antd';
+import React, { useCallback, useState } from 'react';
+import Http from '@/http';
+import AppController from '@/store/app.store';
+import { useNavigate } from 'react-router-dom';
+import { message } from 'antd';
+import regexp from '@/utils/regexp';
 
 interface LoginFormValues {
   phone: string;
@@ -21,7 +21,7 @@ const CaptchaForm: React.FC = () => {
 
   // 处理获取验证码
   const handleGetCaptcha = useCallback(async () => {
-    const { phone } = await form.validateFields(["phone"]);
+    const { phone } = await form.validateFields(['phone']);
     setCaptchaLoading(true);
     try {
       // 调用获取验证码接口
@@ -31,11 +31,11 @@ const CaptchaForm: React.FC = () => {
       // });
 
       // if (res.success) {
-      message.success("验证码已发送");
+      message.success('验证码已发送');
       // 开始倒计时
       setCountdown(60);
       const timer = setInterval(() => {
-        setCountdown((prev) => {
+        setCountdown(prev => {
           if (prev <= 1) {
             clearInterval(timer);
             return 0;
@@ -47,7 +47,7 @@ const CaptchaForm: React.FC = () => {
       //   message.error(res.message || "获取验证码失败");
       // }
     } catch (error) {
-      message.error("获取验证码失败，请稍后重试");
+      message.error('获取验证码失败，请稍后重试');
     } finally {
       setCaptchaLoading(false);
     }
@@ -70,12 +70,12 @@ const CaptchaForm: React.FC = () => {
       // await AppController.login(res.data);
       await AppController.login({
         token:
-          "eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3NjExOTAxODYsInN1YiI6IjJjOTRhZjdiNGNkMjcyNDVhM2NkMjk3Nzc2MGQzNjI0IiwiZXhwIjoxNzYxMTkwMjQ2LCJuYmYiOjE3NjExOTAxODZ9.AaBwIaignbZnudcmWutfeM3aCMZ_wQXrFI7pelgB6ag",
+          'eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3NjExOTAxODYsInN1YiI6IjJjOTRhZjdiNGNkMjcyNDVhM2NkMjk3Nzc2MGQzNjI0IiwiZXhwIjoxNzYxMTkwMjQ2LCJuYmYiOjE3NjExOTAxODZ9.AaBwIaignbZnudcmWutfeM3aCMZ_wQXrFI7pelgB6ag',
         userInfo: {},
       });
-      navigate("/");
+      navigate('/');
     } catch (error) {
-      message.error("登录失败，请稍后重试");
+      message.error('登录失败，请稍后重试');
     } finally {
       setLoading(false);
     }
@@ -87,17 +87,15 @@ const CaptchaForm: React.FC = () => {
       name="captcha"
       initialValues={{}} // 清空初始值，避免默认填充
       onFinish={onFinish}
-      style={{ width: "300px" }}
-    >
+      style={{ width: '300px' }}>
       <Form.Item
         name="phone"
         rules={[
-          { required: true, message: "请输入手机号" },
-          { pattern: regexp.isPhone, message: "请输入正确的手机号格式" },
-        ]}
-      >
+          { required: true, message: '请输入手机号' },
+          { pattern: regexp.isPhone, message: '请输入正确的手机号格式' },
+        ]}>
         <Input
-          prefix={<TabletOutlined style={{ color: "rgba(0,0,0,.25)" }} />}
+          prefix={<TabletOutlined style={{ color: 'rgba(0,0,0,.25)' }} />}
           placeholder="请输入手机号"
           maxLength={11}
         />
@@ -105,8 +103,7 @@ const CaptchaForm: React.FC = () => {
 
       <Form.Item
         name="captcha"
-        rules={[{ required: true, message: "请输入验证码" }]}
-      >
+        rules={[{ required: true, message: '请输入验证码' }]}>
         <Space>
           <Input placeholder="请输入验证码" style={{ flex: 1 }} maxLength={6} />
           <Button
@@ -114,9 +111,8 @@ const CaptchaForm: React.FC = () => {
             loading={captchaLoading}
             disabled={countdown > 0}
             onClick={handleGetCaptcha}
-            style={{ minWidth: "120px" }}
-          >
-            {countdown > 0 ? `${countdown}秒后重新获取` : "获取验证码"}
+            style={{ minWidth: '120px' }}>
+            {countdown > 0 ? `${countdown}秒后重新获取` : '获取验证码'}
           </Button>
         </Space>
       </Form.Item>

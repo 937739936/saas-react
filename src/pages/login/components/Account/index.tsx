@@ -1,10 +1,10 @@
-import { LockOutlined, UserOutlined } from "@ant-design/icons";
-import { Button, Form, Input, Space } from "antd";
-import React, { useState } from "react";
-import Http from "@/http";
-import AppController from "@/store/app.store";
-import { useNavigate } from "react-router-dom";
-import LoginController from "@/pages/login/index.controller";
+import { LockOutlined, UserOutlined } from '@ant-design/icons';
+import { Button, Form, Input, Space } from 'antd';
+import React, { useState } from 'react';
+import Http from '@/http';
+import AppController from '@/store/app.store';
+import { useNavigate } from 'react-router-dom';
+import LoginController from '@/pages/login/index.controller';
 
 interface LoginFormValues {
   username: string;
@@ -18,7 +18,7 @@ const AccountForm: React.FC = () => {
 
   const onFinish = async (values: LoginFormValues) => {
     setLoading(true);
-    const res = await Http.post("/login/account", {
+    const res = await Http.post('/login/account', {
       username: values.username,
       password: values.password,
     });
@@ -27,7 +27,7 @@ const AccountForm: React.FC = () => {
       return;
     }
     await AppController.login(res.data);
-    navigate("/");
+    navigate('/');
   };
 
   return (
@@ -35,31 +35,27 @@ const AccountForm: React.FC = () => {
       form={form}
       name="account"
       onFinish={onFinish}
-      style={{ width: "300px" }}
-    >
+      style={{ width: '300px' }}>
       <Form.Item
         name="username"
-        rules={[{ required: true, message: "请输入用户名" }]}
-      >
+        rules={[{ required: true, message: '请输入用户名' }]}>
         <Input
-          prefix={<UserOutlined style={{ color: "rgba(0,0,0,.25)" }} />}
+          prefix={<UserOutlined style={{ color: 'rgba(0,0,0,.25)' }} />}
           placeholder="用户名"
         />
       </Form.Item>
       <Form.Item
         name="password"
-        rules={[{ required: true, message: "请输入密码" }]}
-      >
+        rules={[{ required: true, message: '请输入密码' }]}>
         <Space>
           <Input.Password
-            prefix={<LockOutlined style={{ color: "rgba(0,0,0,.25)" }} />}
+            prefix={<LockOutlined style={{ color: 'rgba(0,0,0,.25)' }} />}
             placeholder="密码"
           />
           <Button
             type="default"
-            onClick={() => LoginController.setViewMode("recover")}
-            style={{ minWidth: "120px" }}
-          >
+            onClick={() => LoginController.setViewMode('recover')}
+            style={{ minWidth: '120px' }}>
             忘记密码
           </Button>
         </Space>

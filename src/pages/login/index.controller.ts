@@ -46,6 +46,6 @@ const LoginController = {
   // 设置找回密码步骤
   setStepsCurrent(stepsCurrent: LoginStoreType['stepsCurrent']) {
     store.stepsCurrent = stepsCurrent;
-  }
+  },
 };
 export default LoginController;

@@ -1,11 +1,11 @@
-import { ReactNode } from "react";
+import { ReactNode } from 'react';
 import {
   RouteObject,
   IndexRouteObject,
   NonIndexRouteObject,
-} from "react-router-dom";
+} from 'react-router-dom';
 declare namespace RoutesTs {
-  interface AppRouteBase extends Omit<RouteObject, "children"> {
+  interface AppRouteBase extends Omit<RouteObject, 'children'> {
     title?: string;
     index?: boolean;
     children?: AppRoutes;

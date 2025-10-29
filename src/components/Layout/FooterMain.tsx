@@ -1,6 +1,6 @@
-import React from "react";
-import { Space } from "antd";
-import styles from "./index.module.less";
+import React from 'react';
+import { Space } from 'antd';
+import styles from './index.module.less';
 
 const FooterMain: React.FC = () => {
   return (
@@ -9,8 +9,7 @@ const FooterMain: React.FC = () => {
       <a
         href="https://beian.miit.gov.cn/"
         rel="noopener noreferrer"
-        target="_blank"
-      >
+        target="_blank">
         备案号
       </a>
     </Space>

@@ -5,14 +5,14 @@ import handler from '@/store/handler';
 import type { MenuProps } from 'antd';
 import type { RoutesTs } from '@/types/routes';
 
-type MenuItem = Required<MenuProps>["items"][number];
+type MenuItem = Required<MenuProps>['items'][number];
 type LayoutStoreType = {
   /** 所有的菜单项list */
-  menuItems: MenuItem[],
+  menuItems: MenuItem[];
   /** 选中的菜单key */
-  selectedKeys: string[],
+  selectedKeys: string[];
   /** 修改密码弹框是否显示 */
-  isChangePasswordModalVisible: boolean,
+  isChangePasswordModalVisible: boolean;
 };
 // 过滤出需要显示在菜单中的路由,children中做同样的处理
 const filterRoutes = (routes: RoutesTs.AppRoute[]): MenuItem[] => {
@@ -21,18 +21,21 @@ const filterRoutes = (routes: RoutesTs.AppRoute[]): MenuItem[] => {
   }
 
   return routes
-    .filter((route): route is RoutesTs.AppRoute => Boolean(route.path && route.title))
+    .filter((route): route is RoutesTs.AppRoute =>
+      Boolean(route.path && route.title),
+    )
     .map(route => {
       // 递归处理子路由
-      const children = route.children && route.children.length > 0
-        ? filterRoutes(route.children)
-        : undefined;
+      const children =
+        route.children && route.children.length > 0
+          ? filterRoutes(route.children)
+          : undefined;
 
       // 根据是否有子路由返回不同的菜单类型
       const menuItem: MenuItem = {
         key: route.path,
         label: route.title,
-        ...(children && children.length > 0 ? { children } : {})
+        ...(children && children.length > 0 ? { children } : {}),
       } as MenuItem;
 
       return menuItem;

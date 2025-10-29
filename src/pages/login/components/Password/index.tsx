@@ -1,9 +1,9 @@
-import { LockOutlined } from "@ant-design/icons";
-import { Button, Flex, Form, Input, message } from "antd";
-import React, { useCallback, useState } from "react";
-import Http from "@/http";
-import LoginController from "@/pages/login/index.controller";
-import regexp from "@/utils/regexp";
+import { LockOutlined } from '@ant-design/icons';
+import { Button, Flex, Form, Input, message } from 'antd';
+import React, { useCallback, useState } from 'react';
+import Http from '@/http';
+import LoginController from '@/pages/login/index.controller';
+import regexp from '@/utils/regexp';
 
 interface PasswordFormValues {
   newPassword: string;
@@ -17,14 +17,14 @@ const PasswordForm: React.FC = () => {
   const validateConfirmPassword = useCallback(
     (_: any, value: string) => {
       if (!value) {
-        return Promise.reject(new Error("请再次输入新密码"));
+        return Promise.reject(new Error('请再次输入新密码'));
       }
-      if (value !== form.getFieldValue("newPassword")) {
-        return Promise.reject(new Error("两次输入的密码不一致"));
+      if (value !== form.getFieldValue('newPassword')) {
+        return Promise.reject(new Error('两次输入的密码不一致'));
       }
       return Promise.resolve();
     },
-    [form]
+    [form],
   );
 
   // 处理密码重置提交
@@ -38,12 +38,12 @@ const PasswordForm: React.FC = () => {
       // });
 
       // 模拟API调用延迟
-      await new Promise((resolve) => setTimeout(resolve, 800));
-      message.success("密码重置成功");
+      await new Promise(resolve => setTimeout(resolve, 800));
+      message.success('密码重置成功');
       // 重置成功后返回登录界面
       LoginController.setStepsCurrent(2);
     } catch (error) {
-      message.error("密码重置失败，请稍后重试");
+      message.error('密码重置失败，请稍后重试');
     } finally {
       setLoading(false);
     }
@@ -54,21 +54,19 @@ const PasswordForm: React.FC = () => {
       form={form}
       name="passwordReset"
       onFinish={onFinish}
-      style={{ width: "300px" }}
-    >
+      style={{ width: '300px' }}>
       <Form.Item
         name="newPassword"
         validateFirst
         rules={[
-          { required: true, message: "请输入新密码" },
-          { min: 6, message: "密码长度不能少于6位" },
-          { max: 20, message: "密码长度不能超过20位" },
+          { required: true, message: '请输入新密码' },
+          { min: 6, message: '密码长度不能少于6位' },
+          { max: 20, message: '密码长度不能超过20位' },
           {
             pattern: regexp.isPassword,
-            message: "密码必须包含大小写字母和数字(6-20位)",
+            message: '密码必须包含大小写字母和数字(6-20位)',
           },
-        ]}
-      >
+        ]}>
         <Input.Password placeholder="请输入新密码" />
       </Form.Item>
 
@@ -76,10 +74,9 @@ const PasswordForm: React.FC = () => {
         name="confirmPassword"
         validateFirst
         rules={[
-          { required: true, message: "请再次输入新密码" },
+          { required: true, message: '请再次输入新密码' },
           { validator: validateConfirmPassword },
-        ]}
-      >
+        ]}>
         <Input.Password placeholder="请再次输入新密码" />
       </Form.Item>
 
@@ -87,18 +84,16 @@ const PasswordForm: React.FC = () => {
         <Flex justify="space-between" align="center" gap="middle">
           <Button
             type="default"
-            onClick={() => LoginController.setViewMode("login")}
-            style={{ width: "50%" }}
-          >
+            onClick={() => LoginController.setViewMode('login')}
+            style={{ width: '50%' }}>
             取消
           </Button>
           <Button
-            style={{ width: "50%" }}
+            style={{ width: '50%' }}
             type="primary"
             htmlType="submit"
             block
-            loading={loading}
-          >
+            loading={loading}>
             确认重置
           </Button>
         </Flex>

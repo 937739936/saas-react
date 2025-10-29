@@ -1,13 +1,13 @@
-import { Outlet, useNavigate } from "react-router-dom";
-import React, { useMemo } from "react";
-import { ConfigProvider, Flex, Layout, theme } from "antd";
-import SiderMenu from "./SiderMenu";
-import CustomBreadcrumb from "./CustomBreadcrumb";
-import HeaderMain from "./HeaderMain";
-import FooterMain from "./FooterMain";
-import { initNavigate } from "@/route/navigate";
-import styles from "./index.module.less";
-import ConfigController from "@/store/config.store.ts";
+import { Outlet, useNavigate } from 'react-router-dom';
+import React, { useMemo } from 'react';
+import { ConfigProvider, Flex, Layout, theme } from 'antd';
+import SiderMenu from './SiderMenu';
+import CustomBreadcrumb from './CustomBreadcrumb';
+import HeaderMain from './HeaderMain';
+import FooterMain from './FooterMain';
+import { initNavigate } from '@/route/navigate';
+import styles from './index.module.less';
+import ConfigController from '@/store/config.store.ts';
 
 const { Content, Footer, Sider, Header } = Layout;
 const DgLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
@@ -39,7 +39,7 @@ const DgLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
         Layout: {
           headerBg: themeConfig.headerBg,
           headerColor: themeConfig.headerColor,
-          headerPadding: "0 20px",
+          headerPadding: '0 20px',
           headerHeight: 56,
           bodyBg: themeConfig.bodyBg,
           siderBg: themeConfig.siderBg,
@@ -48,12 +48,12 @@ const DgLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
           triggerHeight: 36,
         },
         Menu: {
-          itemBg: "rgba(0,0,0,0)",
-          subMenuItemBg: "rgba(0,0,0,0)",
+          itemBg: 'rgba(0,0,0,0)',
+          subMenuItemBg: 'rgba(0,0,0,0)',
           itemColor: themeConfig.siderColor,
           popupBg: themeConfig.siderBg,
           itemHoverColor: themeConfig.colorPrimary,
-          dropdownWidth: "auto",
+          dropdownWidth: 'auto',
         },
         Breadcrumb: {
           itemColor: themeConfig.itemColor,
@@ -63,17 +63,17 @@ const DgLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
           separatorColor: themeConfig.separatorColor,
         },
         Tree: {
-          colorBgContainer: "rgba(0,0,0,0)",
+          colorBgContainer: 'rgba(0,0,0,0)',
           directoryNodeSelectedBg: themeConfig.bodyBlockHoverBg,
           directoryNodeSelectedColor: themeConfig.colorPrimary,
         },
         Button: {
-          primaryShadow: "none",
-          dangerShadow: "none",
-          defaultShadow: "none",
+          primaryShadow: 'none',
+          dangerShadow: 'none',
+          defaultShadow: 'none',
         },
         Select: {
-          colorIconHover: "red",
+          colorIconHover: 'red',
         },
         Table: {
           borderColor: themeConfig.colorTableBorder,
@@ -89,24 +89,23 @@ const DgLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
           tailColor: themeConfig.colorBorder,
         },
         Tabs: {
-          colorBgContainer: "rgba(0,0,0,0)",
+          colorBgContainer: 'rgba(0,0,0,0)',
         },
         Typography: {
           titleMarginBottom: 0,
         },
       },
     }),
-    [themeConfig]
+    [themeConfig],
   );
   return (
     <ConfigProvider theme={config}>
-      <Layout style={{ height: "100vh" }}>
+      <Layout style={{ height: '100vh' }}>
         <Header>
           <Flex
             justify="space-between"
             align="center"
-            style={{ height: "100%" }}
-          >
+            style={{ height: '100%' }}>
             <HeaderMain />
           </Flex>
         </Header>
@@ -117,22 +116,21 @@ const DgLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
           </Sider>
           <Content>
             <CustomBreadcrumb />
-            <Flex vertical justify="space-between" style={{ height: "100%" }}>
+            <Flex vertical justify="space-between" style={{ height: '100%' }}>
               <div
                 id="layout_page_content"
                 style={{
                   flex: 1,
                   padding,
-                  overflowY: "auto",
-                  overflowX: "hidden",
-                }}
-              >
+                  overflowY: 'auto',
+                  overflowX: 'hidden',
+                }}>
                 {children || <Outlet />}
               </div>
             </Flex>
           </Content>
         </Layout>
-        <Footer style={{ textAlign: "center" }}>
+        <Footer style={{ textAlign: 'center' }}>
           <FooterMain />
         </Footer>
       </Layout>

@@ -1,7 +1,7 @@
-import React from "react";
-import type { ReactNode } from "react";
-import { Divider, Flex, Typography } from "antd";
-import styles from "./index.module.less";
+import React from 'react';
+import type { ReactNode } from 'react';
+import { Divider, Flex, Typography } from 'antd';
+import styles from './index.module.less';
 
 interface MainProps {
   /** 标题内容 */
@@ -21,7 +21,7 @@ const Main: React.FC<MainProps> = ({ title, extra, children }) => {
         </Typography.Title>
         {extra}
       </Flex>
-      <Divider style={{ margin: "12px 0" }} />
+      <Divider style={{ margin: '12px 0' }} />
       {children}
     </div>
   );

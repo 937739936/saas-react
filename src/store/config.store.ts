@@ -125,7 +125,9 @@ const ConfigController = {
   },
   // 获取用户主题配置
   async getTheme() {
-    this.setDefaultConfig(themeConfig[0].config as Config.Controller.ThemeConfig);
+    this.setDefaultConfig(
+      themeConfig[0].config as Config.Controller.ThemeConfig,
+    );
   },
   setDefaultConfig(config: Config.Controller.Config = store.themeConfig) {
     const themeConfigCopy = _.cloneDeep(initStore.themeConfig);

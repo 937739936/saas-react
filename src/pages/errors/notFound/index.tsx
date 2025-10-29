@@ -1,5 +1,5 @@
-import { Button, Result } from "antd";
-import style from "./index.module.less";
+import { Button, Result } from 'antd';
+import style from './index.module.less';
 
 export const NotFoundPage = () => {
   return (

@@ -1,15 +1,15 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { UserOutlined, LogoutOutlined } from "@ant-design/icons";
-import type { MenuProps } from "antd";
-import { Col, Dropdown, Menu, Row, Space } from "antd";
-import AppController from "@/store/app.store";
-import PasswordModal from "./PasswordModal";
-import styles from "./index.module.less";
-import centerRoute from "@/route/config";
-import { useLocation, useNavigate } from "react-router-dom";
-import LayoutController from "./index.controller";
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { UserOutlined, LogoutOutlined } from '@ant-design/icons';
+import type { MenuProps } from 'antd';
+import { Col, Dropdown, Menu, Row, Space } from 'antd';
+import AppController from '@/store/app.store';
+import PasswordModal from './PasswordModal';
+import styles from './index.module.less';
+import centerRoute from '@/route/config';
+import { useLocation, useNavigate } from 'react-router-dom';
+import LayoutController from './index.controller';
 
-type MenuItem = Required<MenuProps>["items"][number];
+type MenuItem = Required<MenuProps>['items'][number];
 const HeaderMain: React.FC = () => {
   const centerRoutesList = centerRoute.children || [];
   const location = useLocation();
@@ -20,21 +20,21 @@ const HeaderMain: React.FC = () => {
     LayoutController.setMenuItems(centerRoutesList);
   }, [centerRoutesList]);
   // 过滤出需要显示在菜单中的路由,children中做同样的处理\
-  const items = useMemo((): MenuProps["items"] => {
+  const items = useMemo((): MenuProps['items'] => {
     // 菜单项
-    const _items: MenuProps["items"] = [
+    const _items: MenuProps['items'] = [
       {
-        key: "password",
-        label: "修改密码",
+        key: 'password',
+        label: '修改密码',
         icon: <UserOutlined />,
         onClick: () => LayoutController.setIsChangePasswordModalVisible(true),
       },
       {
-        type: "divider",
+        type: 'divider',
       },
       {
-        key: "logout",
-        label: "退出登录",
+        key: 'logout',
+        label: '退出登录',
         danger: true,
         icon: <LogoutOutlined />,
         onClick: () => {
@@ -50,7 +50,7 @@ const HeaderMain: React.FC = () => {
       return [];
     }
 
-    return menuItems.map((route) => {
+    return menuItems.map(route => {
       // 创建基础菜单项
       const menuItem: MenuItem = {
         key: route.key,
@@ -66,7 +66,7 @@ const HeaderMain: React.FC = () => {
         const validChildren = route.children.map(
           (child: { key: string; label: string }) => {
             // 跳过无效的子菜单项
-            if (!child || typeof child.key !== "string" || !child.label) {
+            if (!child || typeof child.key !== 'string' || !child.label) {
               return undefined;
             }
 
@@ -75,7 +75,7 @@ const HeaderMain: React.FC = () => {
               key: child.key,
               label: child.label,
             };
-          }
+          },
         );
         // 只有当存在有效子菜单时才添加children属性
         if (validChildren.length > 0) {
@@ -89,11 +89,11 @@ const HeaderMain: React.FC = () => {
 
   // 根据当前路由设置选中项,收集所有层级的key
   useEffect(() => {
-    const currentPath = location.pathname || "";
+    const currentPath = location.pathname || '';
     // 递归查找匹配路径并收集所有层级的key
     const findMatchingPathKeys = (
       routes: any[],
-      keysPath: string[] = []
+      keysPath: string[] = [],
     ): string[] | null => {
       for (const item of routes) {
         if (!item || !item.key) continue;
@@ -110,7 +110,7 @@ const HeaderMain: React.FC = () => {
         if (item.children && Array.isArray(item.children)) {
           const matchedPath = findMatchingPathKeys(
             item.children,
-            currentPathKeys
+            currentPathKeys,
           );
           if (matchedPath) {
             return matchedPath;
@@ -136,7 +136,7 @@ const HeaderMain: React.FC = () => {
     }
   }, [location.pathname, menuItems]);
 
-  const onClick: MenuProps["onClick"] = (e) => {
+  const onClick: MenuProps['onClick'] = e => {
     navigate(e.key);
   };
   return (
@@ -145,8 +145,7 @@ const HeaderMain: React.FC = () => {
         wrap={false}
         gutter={16}
         align="middle"
-        className={styles.headerMain}
-      >
+        className={styles.headerMain}>
         <Col flex="none">
           <div className={styles.image}>
             <img src="/httpImage/static/img/logo.a3b21f72.png" alt="" />
@@ -163,7 +162,7 @@ const HeaderMain: React.FC = () => {
         <Col flex="none">
           <Space>
             <Dropdown menu={{ items }}>
-              <a onClick={(e) => e.preventDefault()}>
+              <a onClick={e => e.preventDefault()}>
                 <Space>
                   {user?.fullName}
                   <UserOutlined />

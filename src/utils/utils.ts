@@ -7,10 +7,10 @@ export function downloadLocalFile(filePath: string, fileName?: string): void {
   // 如果没有提供文件名，从路径中提取
   const downloadName = fileName || extractFileNameFromPath(filePath);
 
-  const a = document.createElement("a");
+  const a = document.createElement('a');
   a.href = filePath;
   a.download = downloadName;
-  a.style.display = "none"; // 隐藏元素
+  a.style.display = 'none'; // 隐藏元素
 
   document.body.appendChild(a);
   a.click();
@@ -32,5 +32,5 @@ function extractFileNameFromPath(path: string): string {
   // 处理URL查询参数和哈希
   const cleanPath = path.split(/[?#]/)[0];
   // 提取最后一部分作为文件名
-  return cleanPath.substring(cleanPath.lastIndexOf("/") + 1);
+  return cleanPath.substring(cleanPath.lastIndexOf('/') + 1);
 }

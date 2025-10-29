@@ -1,2 +1,2 @@
-import "./number";
-import "./string";
+import './number';
+import './string';

@@ -1,9 +1,9 @@
-import React, { useEffect, useMemo, useState } from "react";
-import type { MenuProps } from "antd";
-import { Flex, Menu } from "antd";
-import { useNavigate } from "react-router-dom";
-import styles from "./index.module.less";
-import LayoutController from "./index.controller";
+import React, { useEffect, useMemo, useState } from 'react';
+import type { MenuProps } from 'antd';
+import { Flex, Menu } from 'antd';
+import { useNavigate } from 'react-router-dom';
+import styles from './index.module.less';
+import LayoutController from './index.controller';
 
 interface LevelKeysProps {
   key?: string;
@@ -13,7 +13,7 @@ interface LevelKeysProps {
 const getLevelKeys = (items1: LevelKeysProps[]) => {
   const key: Record<string, number> = {};
   const func = (items2: LevelKeysProps[], level = 1) => {
-    items2.forEach((item) => {
+    items2.forEach(item => {
       if (item.key) {
         key[item.key] = level;
       }
@@ -30,14 +30,14 @@ const SiderMenu: React.FC = () => {
   const { menuItems, selectedKeys } = LayoutController.useSnapshot();
   const [stateOpenKeys, setStateOpenKeys] = useState<string[]>([]);
   const navigate = useNavigate();
-  const onTopClick: MenuProps["onClick"] = (e) => {
+  const onTopClick: MenuProps['onClick'] = e => {
     navigate(e.key);
   };
   useEffect(() => {
     setStateOpenKeys([...selectedKeys]);
   }, [selectedKeys]);
   // 顶部菜单项
-  const topItems: MenuProps["items"] = useMemo(() => {
+  const topItems: MenuProps['items'] = useMemo(() => {
     // 检查必要条件
     if (
       !menuItems ||
@@ -57,8 +57,8 @@ const SiderMenu: React.FC = () => {
 
     // 查找匹配的菜单项并安全地获取其子项
     const matchingItem = menuItems.find(
-      (item) =>
-        item && typeof item.key === "string" && item.key === firstSelectedKey
+      item =>
+        item && typeof item.key === 'string' && item.key === firstSelectedKey,
     );
 
     // 确保返回的是有效的子项数组
@@ -75,22 +75,22 @@ const SiderMenu: React.FC = () => {
 
   const levelKeys = useMemo(
     () => getLevelKeys(menuItems as LevelKeysProps[]),
-    [menuItems]
+    [menuItems],
   );
-  const onOpenChange: MenuProps["onOpenChange"] = (openKeys) => {
-    const currentOpenKey = openKeys.find((key) => !stateOpenKeys.includes(key));
+  const onOpenChange: MenuProps['onOpenChange'] = openKeys => {
+    const currentOpenKey = openKeys.find(key => !stateOpenKeys.includes(key));
     // open
     if (currentOpenKey !== undefined) {
       const repeatIndex = openKeys
-        .filter((key) => key !== currentOpenKey)
-        .findIndex((key) => levelKeys[key] === levelKeys[currentOpenKey]);
+        .filter(key => key !== currentOpenKey)
+        .findIndex(key => levelKeys[key] === levelKeys[currentOpenKey]);
 
       setStateOpenKeys(
         openKeys
           // remove repeat key
           .filter((_, index) => index !== repeatIndex)
           // remove current level all child
-          .filter((key) => levelKeys[key] <= levelKeys[currentOpenKey])
+          .filter(key => levelKeys[key] <= levelKeys[currentOpenKey]),
       );
     } else {
       // close
@@ -99,7 +99,7 @@ const SiderMenu: React.FC = () => {
   };
   return (
     <>
-      <Flex vertical justify="space-between" style={{ height: "100%" }}>
+      <Flex vertical justify="space-between" style={{ height: '100%' }}>
         {/* 顶部菜单 - 可选中项 */}
         <Menu
           mode="inline"
