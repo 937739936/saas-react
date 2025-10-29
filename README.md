@@ -71,3 +71,47 @@ export default defineConfig([
   },
 ]);
 ```
+
+## 规范Git提交信息
+
+```
+<type>(<scope>): <subject>// 空一行
+<body>// 空一行
+<footer>
+git commit -m "feat: add new feature"
+```
+
+为了更好的管理代码变更，我们建议在提交信息中包含以下内容：
+
+- 类型（type）：必须是以上列出的其中一个。
+- 范围（scope）：可选，用于说明影响的范围（例如组件名称、模块名称等）。
+- 主题（subject）：必须是一个简短的描述，用于说明变更的内容。
+  其中type允许使用的有一下
+- feat：新功能（feature）
+- fix：修补bug
+- docs：文档（documentation）
+- style： 格式（不影响代码运行的变动）
+- refactor：重构（既不是新增功能，也不是修改bug的代码变动）
+- test：增加测试
+- chore：构建过程或辅助工具的变动
+
+### 为方便进行规范代码提交，我们可以使用工具commitizen
+
+commitizen是一个用于规范Git提交信息的工具，它可以帮助我们按照一定的格式编写提交信息，从而更好地管理代码变更。
+安装
+
+```
+npm install -g commitizen
+```
+
+初始化commitizen
+
+```
+commitizen init cz-conventional-changelog --save-dev --save-exact
+```
+
+使用
+
+```
+git cz
+```
